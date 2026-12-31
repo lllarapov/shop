@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>3D Кружка — Заказ</title>
+  <!-- Подключаем 3D-движок от Google -->
+  <script type="module" src="https://googleapis.com"></script>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      margin: 0;
+      padding: 16px;
+      background-color: #f4f5f7;
+      color: #222;
+      display: flex;
+      justify-content: center;
+    }
+    .card {
+      background: #fff;
+      border-radius: 20px;
+      max-width: 440px;
+      width: 100%;
+      padding: 20px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    }
+    model-viewer {
+      width: 100%;
+      height: 360px;
+      background-color: #f9f9fb;
+      border-radius: 14px;
+      margin-bottom: 16px;
+    }
+    .hint {
+      text-align: center;
+      font-size: 13px;
+      color: #777;
+      margin-top: -8px;
+      margin-bottom: 16px;
+    }
+    h1 { font-size: 22px; margin: 0 0 6px; }
+    .price { font-size: 20px; font-weight: 700; color: #0077ff; margin-bottom: 16px; }
+    input, textarea {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 12px;
+      margin-bottom: 10px;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      font-size: 15px;
+    }
+    button {
+      width: 100%;
+      padding: 14px;
+      background-color: #0077ff;
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:active { background-color: #005ecb; }
+  </style>
+</head>
+<body>
+
+<div class="card">
+  <!-- 3D модель кружки -->
+  <model-viewer 
+    src="mug.glb" 
+    alt="3D модель кружки" 
+    auto-rotate 
+    camera-controls 
+    shadow-intensity="1" 
+    touch-action="pan-y">
+  </model-viewer>
+  <div class="hint">Покрутите кружку пальцем, чтобы рассмотреть принт</div>
+
+  <h1>Керамическая кружка с принтом</h1>
+  <div class="price">650 ₽</div>
+
+  <!-- Форма заказа -->
+  <input type="text" id="name" placeholder="Ваше имя" required>
+  <input type="tel" id="phone" placeholder="Телефон для связи" required>
+  <textarea id="address" rows="2" placeholder="Город и адрес пункта выдачи (СДЭК / Почта)" required></textarea>
+  
+  <button onclick="sendOrder()">Заказать в Telegram</button>
+</div>
+
+<script>
+  function sendOrder() {
+    // ЗАМЕНИТЕ НА ВАШ ЛОГИН В TELEGRAM (без символа @)
+    const myTelegram = "lllarapov"; 
+    
+    const name = document.getElementById('name').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+    const address = document.getElementById('address').value.trim();
+
+    if (!name || !phone || !address) {
+      alert("Пожалуйста, заполните имя, телефон и адрес доставки.");
+      return;
+    }
+
+    const text = `Здравствуйте! Хочу заказать кружку:\n👤 Имя: ${name}\n📞 Телефон: ${phone}\n📦 Доставка: ${address}`;
+    const url = `https://t.me{myTelegram}?text=${encodeURIComponent(text)}`;
+    window.open(url, '_blank');
+  }
+</script>
+
+</body>
+</html>
